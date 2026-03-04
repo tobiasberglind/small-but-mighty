@@ -1,0 +1,50 @@
+# Track large artifacts with Git LFS
+# Datasets: everything except Python source files
+dataset/** filter=lfs diff=lfs merge=lfs -text
+dataset/**/*.py -filter -merge -text
+# Raw finetuning outputs and models
+raw_finetuning/outputs/** filter=lfs diff=lfs merge=lfs -text
+raw_finetuning/outputs/**/*.jsonl -filter -merge -text
+raw_finetuning/outputs/**/*.md -filter -merge -text
+raw_finetuning/outputs/**/*.jinja -filter -merge -text
+models/*
+# Track large JSON, HTML, and TXT files (removed exclusions for large files)
+raw_finetuning/outputs/**/*.json filter=lfs diff=lfs merge=lfs -text
+raw_finetuning/outputs/**/*.txt filter=lfs diff=lfs merge=lfs -text
+raw_finetuning/outputs/**/*.html filter=lfs diff=lfs merge=lfs -text
+# Distilled model outputs (plural directory)
+distilled_models/** filter=lfs diff=lfs merge=lfs -text
+distilled_models/**/*.jsonl -filter -merge -text
+distilled_models/**/*.md -filter -merge -text
+# Track large JSON files (removed exclusion for large files)
+distilled_models/**/*.json filter=lfs diff=lfs merge=lfs -text
+# Distilled model outputs (singular directory)
+distilled_model/** filter=lfs diff=lfs merge=lfs -text
+distilled_model/**/*.json -filter -merge -text
+distilled_model/**/*.jsonl -filter -merge -text
+distilled_model/**/*.md -filter -merge -text
+# Eval outputs
+eval_output/** filter=lfs diff=lfs merge=lfs -text
+eval_output/**/*.json -filter -merge -text
+eval_output/**/*.jsonl -filter -merge -text
+# GRPO outputs
+grpo/output/** filter=lfs diff=lfs merge=lfs -text
+# Local models
+models/** filter=lfs diff=lfs merge=lfs -text
+# General binary outputs (catch-all for other locations)
+*.png filter=lfs diff=lfs merge=lfs -text
+*.safetensors filter=lfs diff=lfs merge=lfs -text
+*.pt filter=lfs diff=lfs merge=lfs -text
+*.bin filter=lfs diff=lfs merge=lfs -text
+*.model filter=lfs diff=lfs merge=lfs -text
+*.pth filter=lfs diff=lfs merge=lfs -text
+*.jpg filter=lfs diff=lfs merge=lfs -text
+*.jpeg filter=lfs diff=lfs merge=lfs -text
+*.json filter=lfs diff=lfs merge=lfs -text
+*.html filter=lfs diff=lfs merge=lfs -text
+# Exclude requirements.txt from LFS (should be a regular text file)
+requirements.txt -filter -merge -text
+*.txt filter=lfs diff=lfs merge=lfs -text
+
+# Exclude all Markdown files from Git LFS
+**/*.md -filter -merge -text

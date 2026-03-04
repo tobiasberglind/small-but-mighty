@@ -1,0 +1,37 @@
+# Ignore everything by default
+**
+
+# --- Allow only what the Dockerfile copies ---
+
+!ui/
+!ui/**
+
+!eval/
+!eval/**
+
+!raw_finetuning/
+!raw_finetuning/config.py
+
+!models/
+!models/**
+
+!requirements.txt
+!Dockerfile
+!README.md
+
+# --- Explicit ignores inside allowed paths ---
+
+# Python cache
+**/__pycache__/
+**/*.pyc
+**/*.pyo
+
+# Logs & artifacts
+**/*.log
+**/wandb/
+eval/outputs/
+grpo/output/search/
+
+# OS / editor noise
+.DS_Store
+Thumbs.db

@@ -1,0 +1,17 @@
+.vscode
+.venv
+*.swp
+__pycache__/
+.env
+.github
+# Allow tracking of selected artifacts in outputs via Git LFS
+
+# Training logs
+*.log
+
+# Environment files
+load-env.ps1
+
+.claude/
+
+wandb/
